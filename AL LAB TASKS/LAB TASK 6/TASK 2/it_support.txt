@@ -1,0 +1,13 @@
+IT Support Guide
+
+Students and staff must use their official institutional accounts to access university systems, including email, learning platforms, and online student services. Users should create strong passwords containing a combination of uppercase letters, lowercase letters, numbers, and special characters. Passwords should not be shared with friends, classmates, or other individuals.
+
+If a user forgets their password, they can select the Forgot Password option on the login page. The system sends a password recovery link or verification code to the registered email address or phone number. Users must follow the instructions to create a new password and should avoid using an old password again.
+
+**Rule:** Every user must protect their account credentials and complete multi-factor authentication when requested by the system.
+
+**Exception:** If a registered phone is lost or unavailable, the user should contact the IT support department and complete the approved identity verification process before requesting an alternative authentication method.
+
+Multi-factor authentication provides an additional security layer by requiring a second verification step after entering a password. Users should never approve an unexpected login request because it may indicate an unauthorized access attempt.
+
+Support requests should include the user's institutional email, a short description of the problem, and relevant screenshots. However, users must never include passwords, private authentication codes, or security tokens in support messages. The IT department may temporarily restrict an account if suspicious activity is detected.
