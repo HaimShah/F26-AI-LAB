@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titanic Survival Predictor</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f5f9;margin:0;padding:30px;color:#1f2937}
+    .card{max-width:620px;margin:auto;background:white;padding:28px;border-radius:14px;box-shadow:0 5px 22px #0001}
+    h1{text-align:center;color:#183b66} p{text-align:center;color:#526174}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    label{font-weight:bold;font-size:14px} input,select{width:100%;box-sizing:border-box;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:7px}
+    button{grid-column:1/-1;background:#205b9b;color:white;border:0;padding:13px;border-radius:8px;font-size:16px;cursor:pointer}
+    .result,.error{margin-top:18px;padding:13px;border-radius:8px;text-align:center;font-weight:bold}
+    .result{background:#e7f7ed;color:#17633a}.error{background:#fff0f0;color:#a12222}
+    @media(max-width:520px){form{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>Titanic Survival Predictor</h1>
+  <p>Enter passenger details to estimate the model's prediction.</p>
+  <form method="POST">
+    <label>Passenger Class
+      <select name="Pclass" required><option value="1">1st Class</option><option value="2">2nd Class</option><option value="3" selected>3rd Class</option></select>
+    </label>
+    <label>Sex
+      <select name="Sex" required><option value="female">Female</option><option value="male">Male</option></select>
+    </label>
+    <label>Age <input type="number" name="Age" min="0" max="100" step="0.1" required></label>
+    <label>Siblings / Spouses <input type="number" name="SibSp" min="0" step="1" value="0" required></label>
+    <label>Parents / Children <input type="number" name="Parch" min="0" step="1" value="0" required></label>
+    <label>Fare <input type="number" name="Fare" min="0" step="0.01" required></label>
+    <label>Port of Embarkation
+      <select name="Embarked" required><option value="S">Southampton (S)</option><option value="C">Cherbourg (C)</option><option value="Q">Queenstown (Q)</option></select>
+    </label>
+    <button type="submit">Predict Survival</button>
+  </form>
+  {% if prediction %}<div class="result">Prediction: {{ prediction }}</div>{% endif %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+</div>
+</body>
+</html>

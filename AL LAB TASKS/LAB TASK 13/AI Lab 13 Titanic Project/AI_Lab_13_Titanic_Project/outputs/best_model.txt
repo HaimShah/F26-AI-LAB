@@ -1,0 +1,5 @@
+Best model on this test split: SVM\n              Model  Test Accuracy
+                SVM         0.8156
+      Random Forest         0.8156
+Logistic Regression         0.8045
+      Decision Tree         0.7654 

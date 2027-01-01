@@ -1,0 +1,61 @@
+AI LAB 13 - REVISION OF MACHINE LEARNING
+Title: Titanic Survival Prediction using Machine Learning
+
+1. Objective
+The objective is to build a reproducible classification workflow that predicts the
+Survived label from selected passenger information and exposes the saved model through
+a Flask application.
+
+2. Dataset and Feature Selection
+Dataset: Titanic train.csv. Each row represents one passenger.
+Target: Survived (0 = did not survive, 1 = survived).
+Selected input features: Pclass, Sex, Age, SibSp, Parch, Fare and Embarked.
+PassengerId, Name, Ticket and other high-cardinality/unselected fields are excluded.
+Dataset source: https://www.kaggle.com/competitions/titanic/data
+Public CSV mirror used by script:
+https://raw.githubusercontent.com/rebeccabilbro/titanic/master/data/train.csv
+
+3. Dataset Inspection
+Write the actual shape, columns, data types and missing-value counts printed by
+train_model.py. Include screenshot.
+
+4. EDA and Preprocessing
+Describe the target distribution and observed survival relationships by Sex and Pclass.
+Report duplicate count and missing values. Numerical values are imputed with median.
+Categorical values are imputed with most frequent value and encoded with OneHotEncoder.
+Preprocessing is fitted on training data only through a Pipeline to prevent data leakage.
+
+5. Train-Test Split and Models
+Split settings: test_size=0.2, random_state=42, stratify=y.
+Models and settings:
+- Logistic Regression: max_iter=1000, random_state=42
+- Decision Tree: max_depth=5, random_state=42
+- Random Forest: n_estimators=200, max_depth=6, random_state=42
+- SVM: RBF kernel, C=1.0
+All models use the same split and preprocessing design.
+
+6. Results and Comparison
+Paste the actual table from outputs/model_comparison.csv here.
+Best model: [copy the name from outputs/best_model.txt].
+Do not insert estimated or made-up accuracy values.
+
+7. Limitation / Error Analysis
+The model may make incorrect predictions because it learns patterns from a limited
+historical dataset. Accuracy alone does not show every type of error; inspect the
+confusion matrix/classification report. Historical patterns must not be treated as
+certain outcomes for real people.
+
+8. Flask Application
+The Flask application loads best_model.joblib, collects all seven required features,
+validates inputs and sends the passenger record to the saved pipeline. Add screenshots
+of two valid predictions and one invalid input test.
+
+9. Conclusion
+Summarize the actual model comparison, selected model and successful/unsuccessful
+application test. Mention any issues encountered.
+
+10. References
+Kaggle Titanic Competition: https://www.kaggle.com/competitions/titanic/data
+CSV mirror: https://raw.githubusercontent.com/rebeccabilbro/titanic/master/data/train.csv
+Scikit-learn documentation: https://scikit-learn.org/stable/
+Flask documentation: https://flask.palletsprojects.com/
